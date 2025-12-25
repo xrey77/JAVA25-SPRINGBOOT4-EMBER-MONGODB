@@ -1,0 +1,223 @@
+body {
+    background-color: black !important;
+  }
+  
+  .hdr-bg{
+    background-image: linear-gradient(180deg, red, white);
+  }
+  
+  
+  .carousel-inner .carousel-item img {
+      position: relative;
+      height: auto;
+      width: auto;
+      max-width: 100% !important;
+      max-height: 430px !important;
+    }
+    
+    #offcanvasWithBothOptions {
+      width: 60% !important;
+    }
+  
+    .carousel-indicators [data-bs-target] {
+      box-sizing: content-box;
+      flex: 0 1 auto;
+      width: 30px !important;
+      height: 30px !important;
+      padding: 0;
+      margin-right: 3px;
+      margin-left: 3px;
+      text-indent: -999px;
+      border-radius: 60% !important;
+      cursor: pointer;
+      background-color: #fefafa;
+      background-clip: padding-box;
+      border: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      opacity: 0.9;
+      transition: opacity .6s ease;
+    }
+  
+    .user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+  
+  .emboss-menu {
+    margin-top: 0;
+    font-size: 200px;
+    color: rgb(255 0 0 / 80%);
+    text-shadow: 1px 2px 0 #EEE, 0 0 0 #000, 1px 2px 0 #EEE;  
+  }
+  
+  .emboss-h {
+    margin-top: 0;
+    color: rgb(255 0 0 / 80%);
+    text-shadow: 1px 2px 0 #EEE, 0 0 0 #000, 1px 2px 0 #EEE;  
+  }
+  
+  .qrcode1 {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .qrcode2 {
+    width: 200px;
+    height: 200px;
+    opacity: 0.2 !important;
+  }
+  
+  .userpic {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .contacts {
+   text-align: justify;
+  }
+  
+  .founders {
+    width: auto;
+    height: auto;
+    height: 200px !important;
+    border-radius: 10% !important;
+    object-fit: cover;
+  }
+  
+  .col9 {
+    width: 190% !important;
+  }
+  
+  .fsize {
+    width: 80% !important;
+    font-size: 12px;
+  }
+  
+  .contact-img {
+    width: 400px;
+    height: 250px;
+    border-radius: 3%;
+  }
+  
+  .office {
+    width: 100%;
+    margin-top: -60px !important;
+    text-align: center;
+    color: blue;
+  }
+  
+  .w25 {
+    width: 240px !important;
+    height: 150px;
+    border-radius: 25% !important;
+   }
+  
+   .w26 {
+    width: 240px !important;
+    height: 150px;
+    border-radius: 25% !important;
+   }
+  
+   .about {
+    font-size: 22px !important;
+    font-weight: bold;
+    width: 100% !important;
+  }
+  
+  .col9 {
+    margin-left: -3% !important;
+    width: 100% !important;
+    font-size: 17px;
+    text-align: justify;
+  }
+  
+  @media (width <= 991.98px) {
+    .office {
+      margin-left: -200px !important;
+      width: 320px;
+      margin-top: 20px !important;
+      text-align: center;
+      color: blue;
+    }
+  
+    .contact-img {
+      width: 100% !important;
+      height: 250px;
+      margin: 0;
+      border-radius: 3%;
+    }
+  
+    .w100 {
+      width: 100% !important;
+      margin-bottom: 20px !important;
+    }
+  
+    .ct {
+      text-align: center !important;
+    }
+  
+    .mt30 {
+      margin-top: 30px !important;
+    }
+  
+    .index-mobile {
+      position: absolute;
+      max-width: 94% !important;
+      text-align: justify;
+    } 
+  
+    .founders {
+      height: auto;
+      width: 350px !important;
+      margin-left: 2% !important;
+      margin-top: 134% !important;
+    }
+  
+    .proto {
+      width: 150% !important;
+      margin-top: -280px !important;
+    }
+  
+    .fsize {
+      margin-left: -200% !important;
+      margin-top: 20px !important;
+      width: 250% !important;
+      font-size: 12px;
+    }
+  
+    .about {
+      margin-top: 50px !important;
+      font-size: 22px !important;
+      font-weight: bold;
+      width: 100% !important;
+      text-align: center !important;
+    }
+  
+    .col-9 {
+      width: 200% !important;
+    }
+  
+    .w25 {
+      width: 200% !important;
+      text-align: center !important;
+    }
+  
+    .w26 {
+      width: 300px !important;    
+      height: 200px !important;
+      border-radius: 25% !important;
+    }
+   }
+  
+  
+  /* .card-img-top {
+    width: 350px !important;
+    height: 25vw;
+    object-fit: cover;
+  } */
+  
+  /* .embed-responsive-21by9 .card-img-top {
+    object-fit: cover;
+  } */

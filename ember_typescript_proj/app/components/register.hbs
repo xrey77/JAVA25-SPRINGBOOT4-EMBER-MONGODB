@@ -1,0 +1,50 @@
+<div class="modal fade" id="staticRegister" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticRegisterLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary">
+          <h1 class="modal-title fs-5 text-white" id="staticRegisterLabel">Account Registration</h1>
+        <button {{on 'click' this.closeReg}} type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form {{on 'submit' this.submitRegistration}} autocomplete="off">
+            <div class="row">
+                <div class="col">
+                    <div class="mb-3">
+                        <Input type="text" @value={{this.userReg.firstname}} required class="form-control border-primary" placeholder="enter Firstname"/>
+                      </div>                    
+                </div>
+                <div class="col">
+                    <Input type="text" @value={{this.userReg.lastname}} required class="form-control border-primary" placeholder="enter Lastname"/>
+                </div>
+            </div>            
+            <div class="row">
+                <div class="col">
+                    <div class="mb-3">
+                        <Input type="email" @value={{this.userReg.email}} required class="form-control border-primary" placeholder="enter Email Address"/>
+                      </div>                    
+                </div>
+                <div class="col">
+                    <Input type="text" @value={{this.userReg.mobile}} required class="form-control border-primary" placeholder="enter Mobile No."/>
+                </div>
+            </div>            
+            <div class="row">
+                <div class="col">
+                    <div class="mb-3">
+                        <Input type="text" @value={{this.userReg.username}} required class="form-control border-primary" placeholder="enter Username"/>
+                      </div>                    
+                </div>
+                <div class="col">
+                    <Input @type="password" @value={{this.userReg.password}} required class="form-control border-primary" placeholder="enter Password"/>
+                </div>
+            </div>            
+            <button type="submit" class="btn btn-primary">register</button>
+            <button id="reset" type="reset" class="btn btn-primary">reset</button>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <div class="w-100 text-center text-danger">{{this.message}}</div>
+        </div>
+      </div>
+    </div>
+  </div>

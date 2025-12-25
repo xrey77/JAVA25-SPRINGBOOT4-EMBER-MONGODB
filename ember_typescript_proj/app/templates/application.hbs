@@ -1,0 +1,182 @@
+<header>
+  <p class="d-none">{{this.upateUserName}}</p>
+  <p class="d-none">{{this.updateUserPic}}</p>
+  <navbar class="navbar navbar-expand-lg hdr-bg">
+    <div class="container-fluid">
+      <LinkTo class="navbar-brand" @route="index"><img class="logo" src="http://localhost:9090/images/logo.png" alt=""/></LinkTo>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <LinkTo @route="aboutus" class="nav-link active emboss-menu" aria-current="page">About Us</LinkTo>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle emboss-menu" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><LinkTo class="dropdown-item" @route="list">Products List</LinkTo></li>
+              <li><LinkTo class="dropdown-item" @route="catalogs">Products Catalog</LinkTo></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><LinkTo class="dropdown-item" @route="search">Products Search</LinkTo></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <LinkTo @route="contactus" class="nav-link active emboss-menu" aria-current="page">Contact Us</LinkTo>
+          </li>
+        </ul>
+
+        {{#if this.userName}}
+         <ul class="navbar-nav mr-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img class="user" src="{{this.userPic}}" alt="">
+              <span class="emboss-h">{{ this.userName }}</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a {{on "click" this.userLogout}} class="dropdown-item" href="/#">LogOut</a></li>
+              <li><LinkTo @route="profile" class="dropdown-item" href="/#">Profile</LinkTo></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/#">Messenger</a></li>
+            </ul>
+          </li>
+         </ul>        
+        {{else}}
+         <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a href="#" class="nav-link emboss-menu" data-bs-toggle="modal" data-bs-target="#staticLogin">Login</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link emboss-menu" data-bs-toggle="modal" data-bs-target="#staticRegister">Register</a>
+              </li>        
+         </ul>
+        {{/if}}
+
+
+    </div>
+    </div>
+  </navbar>
+  <Login/>
+  <Register/>
+</header>
+
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+  <div class="offcanvas-header bg-primary">
+    <h5 class="offcanvas-title text-white" id="offcanvasWithBothOptionsLabel">Drawer Menu</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+
+<ul class="nav flex-column">
+          <li class="nav-item" data-bs-dismiss="offcanvas">
+            <LinkTo class="nav-link active" @route="aboutus">About Us</LinkTo>                
+          </li>
+          <li class="nav-item"><hr/></li>
+          <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Products
+                </a>
+                <ul class="dropdown-menu">
+                  <li data-bs-dismiss="offcanvas">
+                    <LinkTo class="dropdown-item" @route="list">Product List</LinkTo>                
+                </li>
+                  <li data-bs-dismiss="offcanvas">
+                    <LinkTo class="dropdown-item" @route="catalogs">Catalogs</LinkTo>
+                </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li data-bs-dismiss="offcanvas">
+                    <LinkTo class="dropdown-item" @route="search">Search Product</LinkTo>
+                </li>
+                </ul>
+              </li>
+              <li class="nav-item"><hr/></li>
+
+              <li class="nav-item" data-bs-dismiss="offcanvas">
+                <LinkTo class="nav-link active" @route="contactus">Contact Us</LinkTo>
+              </li>
+              <li class="nav-item"><hr/></li>
+            </ul>
+
+          {{#if this.userName}}
+            <ul class="navbar-nav mr-auto">
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      <img class="user" src="{{this.userPic}}" alt="">
+                      <span class="text-primary">{{ this.userName }}</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li data-bs-dismiss="offcanvas">
+                        <a {{on "click" this.userLogout}} class="dropdown-item" href="/#">LogOut</a>
+                      </li>
+                      <li class="nav-item"><hr/></li>
+                      <li data-bs-dismiss="offcanvas">
+                        <LinkTo @route="profile" class="dropdown-item">Profile</LinkTo>
+                      </li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li data-bs-dismiss="offcanvas">
+                        <a class="dropdown-item" href="/#">Messenger</a>
+                      </li>
+                    </ul>
+                  </li>              
+                  <li class="nav-item"><hr/></li>
+            </ul>            
+
+          {{else}}
+              <ul class="nav flex-column">
+                <li class="nav-item" data-bs-dismiss="offcanvas">
+                  <a class="nav-link active" href="/#" data-bs-toggle="modal" data-bs-target="#staticLogin">Login</a>
+                </li>
+                <li class="nav-item"><hr/></li>
+
+                <li class="nav-item" data-bs-dismiss="offcanvas">
+                  <a class="nav-link active" href="/#" data-bs-toggle="modal" data-bs-target="#staticRegister">Register</a>
+                </li>            
+              </ul>
+          {{/if}}
+  </div>
+</div>
+<main>
+  {{outlet}}
+</main>
+
+<script>
+  window.history.pushState(null, "", document.URL);
+  window.onpopstate = function() {
+      window.history.pushState(null, "", document.URL);
+  }; 
+</script>
+
+<style>
+  #offcanvasWithBothOptions {
+    width: 60% !important;
+  }
+  .user {
+    width: 45px;
+    height: 45px;
+    border-radius: 50px;
+  }
+  .emboss-h {
+    margin-top: 0;
+    color: rgb(255 0 0 / 80%);
+    text-shadow: 1px 2px 0 #EEE, 0 0 0 #000, 1px 2px 0 #EEE;  
+  }
+
+  .hdr-bg{
+    background-image: linear-gradient(180deg, lightgray, lightblue);
+  }
+
+  @media (width <= 991.98px) {
+    .index-mobile {
+      position: relative;
+      max-width: 60vw !important;
+    }
+  }
+
+  .logo {
+    width: 190px !important;
+    height: 60px !important;
+   } 
+
+</style>

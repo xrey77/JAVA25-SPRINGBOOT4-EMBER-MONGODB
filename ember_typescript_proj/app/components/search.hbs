@@ -1,0 +1,65 @@
+    <div class="container-fluid mb-9">
+      <h3 class="mt-3">Search Product</h3>
+
+      <form {{on 'submit' this.submitSearchForm}} class="row g-3" autocomplete="off">
+          <div class="col-auto">
+            <Input @type="text" @value={{this.search}} required class="form-control-sm" v-model="vardata.search" name="search" placeholder="enter description key"/>
+          </div>
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary btn-sm mb-3">search</button>
+          </div>
+
+      </form>
+      <div class="text-left text-danger mb-2">{{this.listMsg}}</div>
+
+      <div class="card-group mb-4">
+
+        {{#each this.prods as |product|}}
+         <div class="col-md-4">
+           <div class="card card-height mt-3 mx-1">
+            <img src="http://localhost:9090/products/{{product.productpicture}}" class="card-img-top" alt="...">
+            <div class="card-body">
+              <h5 class="card-title">Descriptions</h5>
+              <p class="card-text">{{product.descriptions}}</p>
+            </div>
+            <div class="card-footer">
+                <p class="card-text text-danger"><span class="text-dark">PRICE :</span>&nbsp;<strong>&#8369;{{this.formatNumberWithCommaDecimal product.sellprice}}</strong></p>
+            </div>  
+           </div>
+         </div>
+        {{/each}}
+
+      </div>    
+
+        {{#if this.isShow}}
+        <nav aria-label="Page navigation example">
+            <ul class="pagination mt-2 mb-4">
+                <li class="page-item"><a {{on 'click' this.lastPage}} class="page-link" href="#">Last</a></li>
+                <li class="page-item"><a {{on 'click' this.prevPage}} class="page-link" href="#">Previous</a></li>
+                <li id="next" class="page-item"><a {{on 'click' this.nextPage}} class="page-link" href="#">Next</a></li>
+                <li class="page-item"><a {{on 'click' this.firstPage}} class="page-link" href="#">First</a></li>
+                <li class="page-item page-link text-danger">Page&nbsp;{{this.page}} of&nbsp;{{this.totpage}}</li>
+            </ul>
+          </nav>
+          <div class="mt-5">
+            <Footer/>
+          </div>
+        {{/if}}
+
+        {{#if this.totalrecords }}
+        {{else}}
+          <div class="fixed-bottom">
+              <Footer/>
+          </div>
+
+        {{/if}}
+    </div>
+
+    <style>
+      .card-height {
+        height: 90vh !important;
+      }      
+      body {
+        background-color: lightblue !important;
+      }
+    </style>

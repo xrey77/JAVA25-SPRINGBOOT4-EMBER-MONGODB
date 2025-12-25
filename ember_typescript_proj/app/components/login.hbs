@@ -1,0 +1,28 @@
+<div class="modal fade" id="staticLogin" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticLoginLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger">
+        <h1 class="modal-title fs-5 text-white" id="staticLoginLabel">User Login</h1>
+        <button id="closeLogin" type="button" {{on 'click' this.closeLogin}} class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form {{on 'submit' this.submitData}}  autocomplete="off">
+          <div class="mb-3">
+            <Input type="text" @value={{this.user.username}}  required  class="form-control border-danger" placeholder="enter Username" disabled={{this.isDisabled}}/>
+          </div>                    
+          <div class="mb-3">
+            <Input @type="password" @value={{this.user.password}} required class="form-control border-danger" placeholder="enter Password" disabled={{this.isDisabled}}/>
+          </div>                    
+          <button type="submit" class="btn btn-danger text-white" disabled={{this.isDisabled}}>login</button>
+          <button id="reset" type="reset" class="btn btn-danger text-white">reset</button>
+          <button id="mfa" type="button" class="btn btn-info d-none"  data-bs-toggle="modal" data-bs-target="#staticMfa">MFA</button>
+          
+        </form>
+      </div>
+      <div class="modal-footer">
+          <div class="w-100 text-center text-danger">{{this.message}}</div>
+      </div>
+    </div>
+  </div>
+</div>
+<Mfa/>

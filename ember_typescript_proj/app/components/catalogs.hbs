@@ -1,0 +1,47 @@
+<p class="d-none">{{this.fetchProducts "1"}}</p>
+
+  <div class="container">
+    <h3>Products Catalog</h3>
+    <div class="text-left text-danger">{{ this.listMsg }}</div>
+
+    <div class="card-group mt-4">
+        {{#each this.prods as |product|}}
+        <div class="col-md-4 mt-2">
+          <div class="card card-height mx-2">
+            <img src="http://localhost:9090/products/{{product.productpicture}}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">Descriptions</h5>
+                <p class="card-text">{{product.descriptions}}</p>
+            </div>
+            <div class="card-footer">
+                <p class="card-text text-danger"><span class="text-dark">PRICE :</span>&nbsp;<strong>&#8369;{{this.formatNumberWithCommaDecimal product.sellprice}}</strong></p>
+            </div>  
+          </div>
+        </div>          
+        {{/each}}
+
+    </div>    
+
+
+    {{#if this.totpage}}
+      <nav aria-label="Page navigation example">
+        <ul class="pagination mt-3">
+          <li class="page-item"><a {{on 'click' this.lastPage}} class="page-link" href="#">Last</a></li>
+          <li class="page-item"><a {{on 'click' this.prevPage}} class="page-link" href="#">Previous</a></li>
+          <li id="next" class="page-item"><a {{on 'click' this.nextPage}} class="page-link" href="#">Next</a></li>
+          <li class="page-item"><a {{on 'click' this.firstPage}} class="page-link" href="#">First</a></li>
+          <li class="page-item page-link text-danger">Page&nbsp;{{this.page}} of&nbsp;{{this.totpage}}</li>
+        </ul>
+      </nav>
+    {{/if}}
+  </div>
+
+    <style>
+      .card-height {
+        height: 75vh !important;
+      }      
+      body {
+        background-color: lightblue !important;
+      }
+    </style>
+

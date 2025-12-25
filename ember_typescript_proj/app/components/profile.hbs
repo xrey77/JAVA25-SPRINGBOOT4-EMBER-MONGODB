@@ -1,0 +1,128 @@
+<div class="container">
+    <p {{this.loadUserData}}></p>
+    <div class="card mt-3 mb-4">
+        <div class="card-header bg-success">
+            <h4 class="text-white">USER PROFILE</h4>
+        </div>
+
+        <div class="card-body bg-warning">
+        
+            <form enctype="multipart/form-data">
+            <div class="row">
+                <div class="col">
+                       <div class="mb-3">
+                            <Input @value={{this.firstname}} @type="text" required class="form-control" placeholder="enter First Name"/>
+                       </div>
+                       <div class="mb-3">
+                            <Input @value={{this.lastname}} type="text" required class="form-control" placeholder="enter Last Name"/>
+                       </div>
+                       <div class="mb-3">
+                            <Input @value={{this.email}} type="email" class="form-control" :disabled="true"/>
+                       </div>
+                       <div class="mb-3">
+                            <Input @value={{this.mobile}} type="text" required class="form-control" placeholder="enter Mobile No."/>
+                       </div>                    
+                </div>
+                <div class="col">
+
+                    <div class="mb-3 text-left">
+                        <img id="userpic" class="userpic" alt="profilepic" />
+                    </div>
+                    <div class="mb-3 text-left">
+                        <input {{on 'change' this.changeProfilepic}} class="form-control form-control-sm" id="userpic" type="file" accept=".png, .jpg, .jpeg, .gif">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col">
+                    <div class="form-check">
+                        <Input @type="checkbox" @checked={{this.cbChangePwd}} {{on 'change' this.changePassword}} class="form-check-input" id="changepwd"/>
+                        <label class="form-check-label" for="changepwd">
+                          Change Password
+                        </label>
+                    </div>
+                    {{#if this.cbChangePwd}}
+                      <div id="cpwd">
+                          <div class="mb-3">
+                            <Input @value={{this.newpassword}} @type="password" required class="form-control" v-model="userData.password" placeholder="enter new Password" autocomplete="off"/>
+                          </div>
+                          <div class="mb-3">
+                            <Input @value={{this.confnewpassword}} @type="password" required class="form-control" v-model="userData.confpassword" placeholder="confirm new Password" autocomplete="off"/>
+                          </div>
+                          <button {{on 'click' this.changePwd}} type="button" class="btn btn-primary">change password</button>
+                      </div>
+                    {{/if}}
+                    {{#if this.cbMfa}}
+                     <div id="mfa1">
+                        {{#if this.qrcodeurl}}
+                            <img class="qrcode1" src="{{this.qrcodeurl}}" alt="qrcodeurl"/>
+                        {{else}}
+                            <img class="qrcode2" src="/assets/images/qrcode.png" alt="QRCODE" />
+                        {{/if}}
+                     </div>
+                    {{/if}}
+                </div>
+
+                <div class="col">
+                    <div class="form-check">
+                        <Input @type="checkbox" @checked={{this.cbMfa}} {{on 'change' this.onetimePassword}} class="form-check-input" id="twofactor"/>
+                        <label class="form-check-label" for="twofactor">
+                             2-Factor Authenticator
+                        </label>
+                    </div>
+                    {{#if this.cbMfa}}
+                     <div id="mfa2">
+                        <p class='text-danger'><strong>Requirements</strong></p>
+                        <p>You need to install <strong>Google or Microsoft Authenticator</strong> in your Mobile Phone, once installed, click Enable Button below, and <strong>SCAN QR CODE</strong>, next time you login, another dialog window will appear, then enter the <strong>OTP CODE</strong> from your Mobile Phone in order for you to login.</p>
+                        <div class="row">
+                            <div class="col-2 btn-1">
+                                <button {{on 'click' this.enableMFA}} type="button" class="btn btn-primary">Enable</button>
+                            </div>
+                            <div class="col col-3 btn-2">
+                                <button {{on 'click' this.disableMFA}} type="button" class="btn btn-secondary">Disable</button>
+                            </div>
+                        </div>
+                     </div>
+                    {{/if}}
+                </div>
+
+            </div>
+            {{#if this.showSave}}
+            {{else}}
+                <button {{on 'click' this.submitProfileForm}} id="save" type="submit" class="btn btn-success">save</button>
+            {{/if}}
+            </form>
+        </div>
+        <div class="card-footer text-danger fsize-12">
+            {{this.profileMsg}}
+        </div>
+    </div>
+<div class="fixed-bottom">
+    <Footer/>
+</div>
+
+</div>
+
+<style>
+   .userpic {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+   } 
+   .qrcode2 {
+    width: 200px !important;
+    height: 200px !important;
+    opacity: 0.5;
+   }
+   .qrcode1 {
+    width: 200px !important;
+    height: 200px !important;
+   }
+   body {
+    background-color: lightblue !important;
+   }
+
+</style>

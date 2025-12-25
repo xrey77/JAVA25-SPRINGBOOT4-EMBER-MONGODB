@@ -1,0 +1,126 @@
+<div class="container-fluid hd">
+    <div class="card border-0 hd" style="width: 100%; margin: 0 auto;">
+      <h2 class="text-center hd bg2a bg2b">About Us</h2>
+        <img src="http://localhost:9090/images/factoryBuilding.jpg" class="card-img" alt="...">
+        <div class="card-body">
+          <p class="card-text justify">
+            We are American manufacturer of heavyweight, air-cooled cruiser motorcycles founded in 1903 by William S. Harley and Arthur Davidson. The company is known for its long, powerful, and expensive bikes with a distinctive sound, which are iconic in American motorcycle culture. Harley-Davidson offers various models and frames, including the touring, Softail, and Sportster frames, catering to different riding styles and experiences.
+        </p>
+        </div>
+    </div>
+
+    <div class="card border-0 mb-3 hd" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="http://localhost:9090/images/2.png" class="card-img-2" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+                <h5>Iconic Heritage</h5>
+                <p class="card-text">
+                    We are well-known American brand with a long history, considered a cultural icon. 
+                </p>            
+                <h5>Founding and History</h5>
+                <p class="card-text">
+                    Our company was founded in 1903 in Milwaukee, Wisconsin, by William S. Harley and Arthur Davidson.            
+                </p>    
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 mb-3 hd" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="http://localhost:9090/images/3.jpg" class="card-img-3" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+                <h5>Variety of Models</h5>
+                <p class="card-text">
+                    Our company produces different models and frames for various needs, such as the long-distance touring frame, the versatile Softail frame, and the smaller, lighter Sportster frame. 
+                </p>
+                <h5>Community and Culture</h5>
+                <p class="card-text col9">
+                    We are often associated with a specific style of riding and a strong sense of community among its owners.            
+                </p>                        
+
+            </div>
+          </div>
+        </div>
+      </div>      
+
+</div>
+<Footer/>
+{{outlet}}
+
+<script>
+    window.history.pushState(null, "", document.URL);
+    window.onpopstate = function() {
+        window.history.pushState(null, "", document.URL);
+    }; 
+  </script>
+
+  <style lang="css">
+       .justify {
+         text-align: justify;
+       }
+       .hd {
+        background: lightblue !important;
+       }
+       .bg{
+        background-image: linear-gradient(180deg, lightblue, white);
+      }  
+      .bg2a{
+        background-image: linear-gradient(180deg, lightblue, white);
+      }  
+
+      .bg2b{
+        background-image: linear-gradient(180deg, white, lightblue);
+      }  
+      .bg3{
+        background-image: linear-gradient(140deg, white, lightblue);
+      }  
+
+       .card-img {
+        width: 100% !important;
+        height: 57vh !important;        
+        border-radius: 20px;
+       }
+       .card-img-2 {
+        width: 29vw !important;
+        height: 34vh !important;                
+        border-radius: 20px;
+       }
+       .card-img-3 {
+        width: 30vw !important;
+        height: 37vh !important;      
+        border-radius: 20px;
+       }
+
+       @media (width <= 991.98px) {
+        .card-img {
+            width: 100% !important;        
+            height: auto !important; 
+           }
+           
+           .card-img-2 {
+            width: 100% !important;
+            height: auto !important;                
+            border-radius: 20px;
+           }
+    
+           .card-img-3 {
+            width: 100% !important;
+            height: auto !important;      
+            border-radius: 20px;
+           }
+    
+        .w26 {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 25% !important;
+           }
+    
+       }
+</style>
